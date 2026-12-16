@@ -73,10 +73,11 @@ plt.bar(
 )
 
 # Set the title and axis labels for the chart
-plt.title('Average Shares by Article Topic')
-plt.xlabel('Article Topic')
-plt.ylabel('Average Shares')
-plt.xticks(rotation=30)
+plt.title('Average Shares by Article Topic', fontsize=18)
+plt.xlabel('Article Topic', fontsize=16)
+plt.ylabel('Average Shares', fontsize=16)
+plt.xticks(rotation=30, fontsize=14)
+plt.yticks(fontsize=14)
 
 # Adjust the layout of the plot to prevent overlapping elements
 plt.tight_layout()
@@ -121,9 +122,11 @@ plt.scatter(
 plt.yscale('log')
 
 # Set the title and axis labels for the scatter plot
-plt.title('Global Sentiment Polarity vs Shares (Log Scale)')
-plt.xlabel('Global Sentiment Polarity')
-plt.ylabel('Shares (Log Scale)')
+plt.title('Global Sentiment Polarity vs Shares (Log Scale)', fontsize=18)
+plt.xlabel('Global Sentiment Polarity', fontsize=16)
+plt.ylabel('Shares (Log Scale)', fontsize=16)
+plt.xticks(fontsize=14)
+plt.yticks(fontsize=14)
 
 # Adjust the layout of the plot to prevent overlapping elements
 plt.tight_layout()
@@ -174,9 +177,11 @@ sns.boxplot(
 plt.yscale('log')
 
 # Set the title and axis labels for the boxplot
-plt.title('Distribution of Shares by Topic')
-plt.xlabel('Topic')
-plt.ylabel('Shares (Log Scale)')
+plt.title('Distribution of Shares by Topic', fontsize=18)
+plt.xlabel('Topic', fontsize=16)
+plt.ylabel('Shares (Log Scale)', fontsize=16)
+plt.xticks(fontsize=14)
+plt.yticks(fontsize=14)
 
 # Adjust the layout of the plot to prevent overlapping elements
 plt.tight_layout()
