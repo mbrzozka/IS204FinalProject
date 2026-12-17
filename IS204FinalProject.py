@@ -169,25 +169,35 @@ box_df = pd.DataFrame(
 # Create a boxplot to visualize the distribution of shares by topic
 plt.figure(figsize=(12, 6))
 
-# Plot the boxplot using Seaborn with the topic on the x-axis and shares on the y-axis
+# Sort topics from highest to lowest average shares
+topic_order = (
+    box_df.groupby('Topic')['Shares']
+    .mean()
+    .sort_values(ascending=False)
+    .index
+    .tolist()
+)
+
+# Plot the boxplot with topics ordered by descending average shares
 sns.boxplot(
     data=box_df,
     x='Topic',
-    y='Shares'
+    y='Shares',
+    order=topic_order
 )
 
-# Set the y-axis to a logarithmic scale to better visualize the distribution of shares
+# Set the y-axis to a logarithmic scale
 plt.yscale('log')
 
 # Set the title and axis labels for the boxplot
 plt.title('Distribution of Shares by Topic', fontsize=18)
-plt.xlabel('Topic', fontsize=16)
-plt.ylabel('Shares (Log Scale)', fontsize=16)
-plt.xticks(fontsize=14)
-plt.yticks(fontsize=14)
+plt.xlabel('Topic', fontsize=18)
+plt.ylabel('Shares (Log Scale)', fontsize=18)
+plt.xticks(fontsize=16)
+plt.yticks(fontsize=16)
 
-# Adjust the layout of the plot to prevent overlapping elements
+# Adjust the layout of the plot
 plt.tight_layout()
 
-# Display the boxplot
+# Display the plot
 plt.show()
