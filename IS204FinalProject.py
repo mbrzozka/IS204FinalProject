@@ -63,20 +63,23 @@ topic_labels = {
 # Add a new column to the results DataFrame with the display labels for each topic
 results_df['Display Topic'] = results_df['Topic'].replace(topic_labels)
 
-# Create a bar chart to visualize the average shares by article topic
+# Create a horizontal bar chart to visualize average shares by article topic
 plt.figure(figsize=(10, 6))
 
-# Plot the bar chart using the display topic labels and average shares
-plt.bar(
+# Plot the horizontal bar chart
+plt.barh(
     results_df['Display Topic'],
     results_df['Average Shares']
 )
 
+# Display the highest average at the top
+plt.gca().invert_yaxis()
+
 # Set the title and axis labels for the chart
 plt.title('Average Shares by Article Topic', fontsize=18)
-plt.xlabel('Article Topic', fontsize=16)
-plt.ylabel('Average Shares', fontsize=16)
-plt.xticks(rotation=30, fontsize=14)
+plt.xlabel('Average Shares', fontsize=16)
+plt.ylabel('Article Topic', fontsize=16)
+plt.xticks(fontsize=14)
 plt.yticks(fontsize=14)
 
 # Adjust the layout of the plot to prevent overlapping elements
